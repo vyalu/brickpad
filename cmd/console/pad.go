@@ -50,6 +50,7 @@ type Pad struct {
 	seen    map[uint16]bool
 	devices []string
 	raw     [5]int16 // стики до мёртвой зоны
+	logged  int
 }
 
 func newPad() *Pad {
@@ -131,6 +132,7 @@ func (p *Pad) start() {
 		if err != nil {
 			continue
 		}
+		log.Printf("%s: «%s»", d, devName(f))
 		p.Lock()
 		for _, code := range []uint16{0, 1, 2, 3, 4, 5, 9, 10} {
 			if ai, ok := absInfo(f, code); ok {
@@ -159,20 +161,27 @@ func (p *Pad) read(f *os.File, name string) {
 		typ := binary.LittleEndian.Uint16(buf[16:])
 		code := binary.LittleEndian.Uint16(buf[18:])
 		val := int32(binary.LittleEndian.Uint32(buf[20:]))
-		p.handle(typ, code, val)
+		p.handle(typ, code, val, name)
 	}
 }
 
-func (p *Pad) handle(typ, code uint16, val int32) {
+func (p *Pad) handle(typ, code uint16, val int32, dev ...string) {
 	p.Lock()
 	defer p.Unlock()
+	if len(dev) == 0 {
+		dev = []string{"?"}
+	}
 	s := &p.st
 	before := *s
+	if typ == 5 && p.logged < 300 { // EV_SW — переключатели (вдруг FN — это они)
+		p.logged++
+		log.Printf("переключатель: код %d = %d (%s)", code, val, dev[0])
+	}
 	switch typ {
 	case evKey:
-		if val == 1 && !p.seen[code] { // в лог — какие коды присылают кнопки (для отладки раскладки)
-			p.seen[code] = true
-			log.Printf("кнопка: код %d", code)
+		if val == 1 && p.logged < 300 { // в лог — каждое нажатие: код и устройство (для отладки раскладки)
+			p.logged++
+			log.Printf("кнопка: код %d (%s)", code, dev[0])
 		}
 		if bit, ok := exMap[code]; ok {
 			if val != 0 {
@@ -289,4 +298,17 @@ func invert(v int16) int16 {
 		return 32767
 	}
 	return -v
+}
+
+// EVIOCGNAME(255)
+func devName(f *os.File) string {
+	var b [255]byte
+	if _, _, e := syscall.Syscall(syscall.SYS_IOCTL, f.Fd(), 0x80ff4506, uintptr(unsafe.Pointer(&b[0]))); e != 0 {
+		return "?"
+	}
+	n := 0
+	for n < len(b) && b[n] != 0 {
+		n++
+	}
+	return string(b[:n])
 }
