@@ -1,14 +1,27 @@
-# BrickPad
-
-**TrimUI Brick Pro как беспроводной геймпад Xbox 360 для Windows — по Wi-Fi.**
-
-Открываете на приставке «Геймпад для ПК», на компьютере в трее работает BrickPad — и в Windows появляется обычный геймпад Xbox 360. Им можно играть в Steam и в любые игры с поддержкой геймпада. Настраивать IP-адреса не нужно: компьютер и приставка находят друг друга сами.
+<h1 align="center">BrickPad</h1>
 
 <p align="center">
-  <img src="docs/pc.png" width="440" alt="Окно BrickPad на компьютере">
-  &nbsp;
-  <img src="docs/console.png" width="400" alt="Экран приставки">
+  <b>TrimUI Brick Pro как беспроводной геймпад Xbox 360 для Windows</b><br>
+  Открыли приложение на приставке — и в Windows появился обычный геймпад. По Wi-Fi, без проводов и настроек.
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.2.0-2ea44f" alt="version">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%C2%B7%20NextUI%20tg5040-orange" alt="platform">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="license">
+</p>
+
+<p align="center">
+  <a href="#установка"><b>Установка</b></a> ·
+  <a href="https://github.com/vyalu/brickpad/releases/latest"><b>Скачать последний релиз</b></a> ·
+  <a href="#как-это-устроено">Как это устроено</a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.webp" alt="Нажатия на приставке сразу видны в окне BrickPad на компьютере" width="100%">
+</p>
+
+---
 
 ## Возможности
 
@@ -21,13 +34,19 @@
 
 ## Установка
 
-Скачайте файлы со страницы [Releases](../../releases).
+Скачайте файлы со страницы [Releases](https://github.com/vyalu/brickpad/releases/latest).
 
 **Приставка** (NextUI, папка платформы `tg5040`): распакуйте `BrickPad-console-*.zip` в корень карты памяти. Появится **Tools → «Геймпад для ПК»**.
 
 **Windows 10/11 (64-бит)**: распакуйте и запустите `BrickPad-Setup-*.exe`. Есть и переносная версия — `BrickPad-Windows-portable-*.zip` (драйвер `ViGEmBusSetup_x64.msi` тогда ставится вручную).
 
 > Установщик не подписан, поэтому SmartScreen может предупредить: «Подробнее» → «Выполнить в любом случае».
+
+<p align="center">
+  <img src="docs/pc.png" width="440" alt="Окно BrickPad на компьютере">
+  &nbsp;
+  <img src="docs/console.png" width="400" alt="Экран приставки">
+</p>
 
 ## Как пользоваться
 
@@ -68,6 +87,8 @@
 ```
 
 В `dist/` появятся архив для приставки, переносная версия и установщик для Windows.
+
+Анимация и обложка для README пересобираются из демо-сценария: `go test -tags demo` в `cmd/pc` и `cmd/console` (переменная `DEMO_OUT`), затем `python3 tools/previews.py <папка>` — подробности в начале скрипта.
 
 Для проверки без железа обе части собираются и под Linux (`go build ./cmd/pc ./cmd/console`): ПК-часть сохраняет кадры окна в `SHOTDIR`, приставочная читает ввод из `INPUTGLOB` и с `NOFB=1` рисует в файлы.
 

@@ -156,6 +156,9 @@ func (l *Link) sender(p *Pad, stop <-chan struct{}) {
 var W, H = 1024, 768
 
 func myIP() string {
+	if v := os.Getenv("FAKEIP"); v != "" { // для скриншотов
+		return v
+	}
 	addrs, _ := net.InterfaceAddrs()
 	for _, a := range addrs {
 		if n, ok := a.(*net.IPNet); ok && !n.IP.IsLoopback() && n.IP.To4() != nil {

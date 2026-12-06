@@ -11,6 +11,9 @@ import (
 )
 
 func TestShots(t *testing.T) {
+	if os.Getenv("OUT") == "" {
+		t.Skip("OUT не задан")
+	}
 	loadFonts()
 	var imgs []*image.RGBA
 	for _, dpi := range []int{96, 144} {
