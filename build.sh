@@ -4,7 +4,7 @@
 # для пересборки иконки/манифеста — x86_64-w64-mingw32-windres (необязательно, готовый .syso лежит в репозитории).
 set -e
 cd "$(dirname "$0")"
-VER=1.3.1
+VER=1.3.2
 rm -rf build dist && mkdir -p build dist
 
 if command -v x86_64-w64-mingw32-windres >/dev/null; then

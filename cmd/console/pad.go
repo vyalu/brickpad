@@ -33,7 +33,11 @@ var btnMap = map[uint16]uint16{
 
 // кнопки Brick Pro без пары на геймпаде Xbox — только подсветка в окне на компьютере.
 // Коды уточняются по log.txt («кнопка: код N»).
-var exMap = map[uint16]uint8{316: proto.ExMenu} // как в keymon NextUI для Brick Pro: 314 SELECT, 315 START, 316 MENU
+var exMap = map[uint16]uint8{
+	316: proto.ExMenu, // как в keymon NextUI для Brick Pro: 314 SELECT, 315 START, 316 MENU
+	59:  proto.ExFn1,  // KEY_F1 — найдено по log.txt
+	60:  proto.ExFn2,  // KEY_F2
+}
 
 const (
 	btnTL2 = 312 // курки, если они кнопки, а не оси
