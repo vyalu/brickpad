@@ -31,6 +31,10 @@ var btnMap = map[uint16]uint16{
 	544: proto.DpadUp, 545: proto.DpadDown, 546: proto.DpadLeft, 547: proto.DpadRight,
 }
 
+// кнопки Brick Pro без пары на геймпаде Xbox — только подсветка в окне на компьютере.
+// Коды уточняются по log.txt («кнопка: код N»).
+var exMap = map[uint16]uint8{}
+
 const (
 	btnTL2 = 312 // курки, если они кнопки, а не оси
 	btnTR2 = 313
@@ -169,6 +173,13 @@ func (p *Pad) handle(typ, code uint16, val int32) {
 		if val == 1 && !p.seen[code] { // в лог — какие коды присылают кнопки (для отладки раскладки)
 			p.seen[code] = true
 			log.Printf("кнопка: код %d", code)
+		}
+		if bit, ok := exMap[code]; ok {
+			if val != 0 {
+				s.Extra |= bit
+			} else {
+				s.Extra &^= bit
+			}
 		}
 		if bit, ok := btnMap[code]; ok {
 			if val != 0 {

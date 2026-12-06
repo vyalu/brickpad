@@ -49,6 +49,12 @@ func demoState(t float64) proto.State {
 		return uint8(255 * math.Sin(x*math.Pi))
 	}
 	s.LT, s.RT = tri(4.6, 5.4), tri(4.9, 5.7)
+	if in(7.0, 7.12) {
+		s.Extra |= proto.ExFn1
+	}
+	if in(7.12, 7.24) {
+		s.Extra |= proto.ExFn2
+	}
 	return s
 }
 

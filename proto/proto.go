@@ -38,12 +38,20 @@ const (
 	Y         = 0x8000
 )
 
+// Кнопки Brick Pro, которых нет у геймпада Xbox: показываются в окне, в Windows не уходят.
+const (
+	ExMenu = 0x01 // левая нижняя — меню Brick
+	ExFn1  = 0x02 // верхние по центру
+	ExFn2  = 0x04
+)
+
 type State struct {
 	Seq            uint32
 	Buttons        uint16
 	LT, RT         uint8
 	LX, LY, RX, RY int16 // −32768…32767, вверх и вправо — плюс
 	Bye            bool  // приставка выходит — отпустить всё
+	Extra          uint8 // ExMenu | ExFn1 | ExFn2
 }
 
 func (s *State) Marshal() []byte {
@@ -60,6 +68,7 @@ func (s *State) Marshal() []byte {
 	if s.Bye {
 		b[20] = 1
 	}
+	b[21] = s.Extra
 	return b
 }
 
@@ -77,5 +86,6 @@ func Unmarshal(b []byte) (State, error) {
 	s.RX = int16(le.Uint16(b[16:]))
 	s.RY = int16(le.Uint16(b[18:]))
 	s.Bye = b[20]&1 != 0
+	s.Extra = b[21]
 	return s, nil
 }

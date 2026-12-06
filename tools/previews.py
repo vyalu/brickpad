@@ -112,26 +112,28 @@ def device(screen_w):
     d.rounded_rectangle([sx - u(14), sy - u(14), sx + u(480) + u(14), sy + u(360) + u(14)], u(18), fill=(14, 15, 18, 255))
     ink = (22, 23, 27, 255)
     key = (52, 55, 63, 255)
-    # крестовина
-    cx, cy = u(130), u(540)
-    a, b = u(28), u(86)
+    # крестовина и ABXY под экраном
+    cx, cy = u(130), u(530)
+    a, b = u(26), u(80)
     d.rounded_rectangle([cx - a, cy - b, cx + a, cy + b], u(10), fill=ink)
     d.rounded_rectangle([cx - b, cy - a, cx + b, cy + a], u(10), fill=ink)
-    # ABXY
-    for dx, dy in [(0, -62), (62, 0), (0, 62), (-62, 0)]:
-        x, y = u(430) + u(dx), u(540) + u(dy)
-        r = u(30)
+    for dx, dy in [(0, -58), (58, 0), (0, 58), (-58, 0)]:
+        x, y = u(430) + u(dx), u(530) + u(dy)
+        r = u(28)
         d.ellipse([x - r, y - r, x + r, y + r], fill=ink)
-    # стики
-    for x in (u(205), u(355)):
-        y = u(690)
-        r = u(46)
+    # FN1 FN2 по центру между ними
+    for x in (u(250), u(310)):
+        d.rounded_rectangle([x - u(22), u(470) - u(8), x + u(22), u(470) + u(8)], u(8), fill=ink)
+    # стики под крестовиной и кнопками
+    for x in (u(150), u(410)):
+        y = u(668)
+        r = u(52)
         d.ellipse([x - r, y - r, x + r, y + r], fill=(18, 19, 23, 255))
-        r = u(34)
+        r = u(39)
         d.ellipse([x - r, y - r, x + r, y + r], fill=key)
-    # SELECT / START
-    for x in (u(240), u(320)):
-        d.rounded_rectangle([x - u(26), u(600) - u(8), x + u(26), u(600) + u(8)], u(8), fill=ink)
+    # снизу MENU SELECT START
+    for x in (u(214), u(280), u(346)):
+        d.rounded_rectangle([x - u(22), u(752) - u(8), x + u(22), u(752) + u(8)], u(8), fill=ink)
     im = im.resize((W, H), Image.LANCZOS)
     return im, (int(40 * k), int(48 * k), int(40 * k) + screen_w, int(48 * k) + int(360 * k))
 

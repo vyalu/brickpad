@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 RequestExecutionLevel admin
 
 !define APP      "BrickPad"
-!define VER      "1.2.0"
+!define VER      "1.3.0"
 !define SRC      "../build/windows/BrickPad"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\BrickPad"
 !define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -17,7 +17,7 @@ InstallDir "$PROGRAMFILES64\BrickPad"
 InstallDirRegKey HKLM "${UNKEY}" "InstallLocation"
 BrandingText "BrickPad ${VER}"
 
-VIProductVersion "1.2.0.0"
+VIProductVersion "1.3.0.0"
 VIAddVersionKey /LANG=1049 "ProductName" "BrickPad"
 VIAddVersionKey /LANG=1049 "FileDescription" "Установка BrickPad"
 VIAddVersionKey /LANG=1049 "FileVersion" "${VER}"

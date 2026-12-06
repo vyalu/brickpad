@@ -219,65 +219,15 @@ func fit(f *font, s string, w int) string {
 // схема геймпада: подсвечено то, что нажато сейчас
 func drawPad(img *image.RGBA, st proto.State, box image.Rectangle) {
 	roundRect(img, box, 24, cPanel)
-	on := func(bit uint16) color.RGBA {
-		if st.Buttons&bit != 0 {
-			return cOn
-		}
-		return cLine
+	const k = 1.8 // логические точки схемы → пиксели экрана
+	bw := float64(box.Dx()) / k
+	if bw > 450 {
+		bw = 450
 	}
-	s := fonts["small"]
-	cx, cy := box.Min.X+box.Dx()/2, box.Min.Y+box.Dy()/2
-	// плечи и курки
-	bar := func(x, y int, label string, bit uint16, trig uint8) {
-		roundRect(img, image.Rect(x, y, x+150, y+26), 13, on(bit))
-		s.center(img, label, x+75, y+1, cBg)
-		roundRect(img, image.Rect(x, y-22, x+150, y-12), 5, cLine)
-		if w := int(trig) * 150 / 255; w > 10 {
-			roundRect(img, image.Rect(x, y-22, x+w, y-12), 5, cOn)
-		}
-	}
-	bar(box.Min.X+50, box.Min.Y+46, "LB", proto.LShoulder, st.LT)
-	bar(box.Max.X-200, box.Min.Y+46, "RB", proto.RShoulder, st.RT)
-	// крестовина
-	dx, dy := box.Min.X+150, cy+10
-	for _, d := range []struct {
-		x, y int
-		bit  uint16
-	}{{0, -44, proto.DpadUp}, {0, 44, proto.DpadDown}, {-44, 0, proto.DpadLeft}, {44, 0, proto.DpadRight}} {
-		roundRect(img, image.Rect(dx+d.x-20, dy+d.y-20, dx+d.x+20, dy+d.y+20), 6, on(d.bit))
-	}
-	// кнопки
-	bx, by := box.Max.X-150, cy+10
-	for _, k := range []struct {
-		x, y int
-		bit  uint16
-		t    string
-	}{{0, 46, proto.A, "A"}, {46, 0, proto.B, "B"}, {-46, 0, proto.X, "X"}, {0, -46, proto.Y, "Y"}} {
-		circle(img, bx+k.x, by+k.y, 24, on(k.bit))
-		s.center(img, k.t, bx+k.x, by+k.y-12, cBg)
-	}
-	// стики
-	stick := func(x, y int, sx, sy int16, bit uint16) {
-		circle(img, x, y, 46, cLine)
-		circle(img, x, y, 42, cPanel)
-		px := x + int(sx)*30/32768
-		py := y - int(sy)*30/32768
-		circle(img, px, py, 16, on(bit))
-		if st.Buttons&bit == 0 && (sx > 4000 || sx < -4000 || sy > 4000 || sy < -4000) {
-			circle(img, px, py, 16, cAccent)
-		}
-	}
-	stick(cx-110, cy+70, st.LX, st.LY, proto.LThumb)
-	stick(cx+110, cy+70, st.RX, st.RY, proto.RThumb)
-	// SELECT / START / MENU
-	for i, k := range []struct {
-		bit uint16
-		t   string
-	}{{proto.Back, "SELECT"}, {proto.Start, "START"}} {
-		x := cx - 65 + i*130
-		roundRect(img, image.Rect(x-50, cy-50, x+50, cy-22), 14, on(k.bit))
-		s.center(img, k.t, x, cy-49, cBg)
-	}
+	x0 := box.Min.X + (box.Dx()-u0(bw*k))/2
+	y0 := box.Min.Y + (box.Dy()-u0(228*k))/2
+	u := func(v float64) int { return int(v*k + 0.5) }
+	drawLayout(img, st, true, bw, func(v float64) int { return x0 + u(v) }, func(v float64) int { return y0 + u(v) }, u, fonts["small"], cLine, cText2, cPanel)
 }
 
 // ---------- запуск ----------
@@ -415,3 +365,5 @@ func main() {
 	log.Printf("выход, отправлено пакетов: %d", l.sent)
 	l.Unlock()
 }
+
+func u0(v float64) int { return int(v) }
