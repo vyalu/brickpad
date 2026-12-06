@@ -53,7 +53,34 @@ func dispIoctl(req uintptr, val uintptr) (uintptr, error) {
 	return r, nil
 }
 
+// Запасной путь: sysfs-подсветка (есть не на всех прошивках)
+const sysBright = "/sys/class/backlight/backlight0/brightness"
+
+var savedSys = -1
+
+func sysBacklight(off bool) {
+	if _, err := os.Stat(sysBright); err != nil {
+		return
+	}
+	if off {
+		if v, err := strconv.Atoi(readStr(sysBright)); err == nil && v > 0 && savedSys < 0 {
+			savedSys = v
+		}
+		os.WriteFile(sysBright, []byte("0"), 0644)
+		return
+	}
+	if savedSys > 0 {
+		os.WriteFile(sysBright, []byte(strconv.Itoa(savedSys)), 0644)
+	}
+	savedSys = -1
+}
+
 func backlight(off bool) {
+	if !off {
+		defer sysBacklight(false)
+	} else {
+		defer sysBacklight(true)
+	}
 	if off {
 		if savedBright < 0 {
 			if r, err := dispIoctl(dispGetBright, 0); err == nil && r > 0 && r <= 255 {

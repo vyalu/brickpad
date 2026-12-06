@@ -26,14 +26,14 @@ const (
 var btnMap = map[uint16]uint16{
 	304: proto.A, 305: proto.B, 307: proto.X, 308: proto.Y, // BTN_SOUTH/EAST/NORTH/WEST
 	310: proto.LShoulder, 311: proto.RShoulder,
-	314: proto.Back, 315: proto.Start, 316: proto.Start, // на Brick Pro кнопка START присылает 316
+	314: proto.Back, 315: proto.Start, // 316 — MENU (меню Brick), см. exMap
 	317: proto.LThumb, 318: proto.RThumb,
 	544: proto.DpadUp, 545: proto.DpadDown, 546: proto.DpadLeft, 547: proto.DpadRight,
 }
 
 // кнопки Brick Pro без пары на геймпаде Xbox — только подсветка в окне на компьютере.
 // Коды уточняются по log.txt («кнопка: код N»).
-var exMap = map[uint16]uint8{}
+var exMap = map[uint16]uint8{316: proto.ExMenu} // как в keymon NextUI для Brick Pro: 314 SELECT, 315 START, 316 MENU
 
 const (
 	btnTL2 = 312 // курки, если они кнопки, а не оси
