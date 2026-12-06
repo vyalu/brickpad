@@ -1,0 +1,4 @@
+ViGEmClient.dll и ViGEmBusSetup_x64.msi — проект ViGEm (Nefarius Software Solutions e.U.),
+https://github.com/nefarius/ViGEmBus и https://github.com/nefarius/ViGEmClient.
+ViGEmClient распространяется по лицензии MIT, ViGEmBus — по лицензии BSD-3-Clause.
+Файлы взяты из пакета vgamepad (MIT, Yann Bouteiller), текст лицензии — vgamepad-LICENSE.txt.

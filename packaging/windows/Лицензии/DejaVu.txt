@@ -1,0 +1,3 @@
+Шрифт DejaVu Sans (из него сделаны атласы букв в программе) —
+Bitstream Vera Fonts Copyright (c) 2003 Bitstream, Inc.; DejaVu changes are in public domain.
+Лицензия: https://dejavu-fonts.github.io/License.html
